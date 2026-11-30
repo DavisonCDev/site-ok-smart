@@ -1,5 +1,5 @@
+import financeControlDesktop from '../assets/apps/finance-desktop.jpg'
 import financeControl from '../assets/apps/finance-control.jpg'
-import financeControl2 from '../assets/apps/finance-mobile2.jpg'
 import starControlDesktop from '../assets/apps/star-control.jpg'
 import starControlMobile from '../assets/apps/star-mobile.jpg'
 import kmDesktop from '../assets/apps/km-desktop.jpg'
@@ -43,9 +43,9 @@ const sites = [
 const apps = [
   {
     name: 'Finance Control',
-    mobiles: [financeControl, financeControl2],
-    mobileOnly: true,
-    description: 'Aplicativo mobile de controle financeiro pessoal: transações, contas, cartões de crédito, orçamento mensal e investimentos.',
+    desktop: financeControlDesktop,
+    mobile: financeControl,
+    description: 'Aplicativo de controle financeiro pessoal: transações, contas, cartões de crédito, orçamento mensal e investimentos.',
     tags: ['Transações', 'Orçamento', 'Investimentos'],
     stack: ['Flutter', 'Node.js (Express)', 'MySQL'],
   },
@@ -103,23 +103,6 @@ function DevicePair({ name, desktop, mobile }) {
   )
 }
 
-function PhonePair({ name, mobiles }) {
-  return (
-    <div className="relative aspect-[16/9] bg-gradient-to-br from-ok-dark via-ok-gray to-ok-dark overflow-hidden flex items-end justify-center gap-4 px-8">
-      {mobiles.map((img, i) => (
-        <img
-          key={i}
-          src={img}
-          alt={`${name} no mobile`}
-          className="h-[92%] object-cover object-top rounded-t-xl border-x-2 border-t-2 border-white/15 shadow-[0_-8px_30px_rgba(0,0,0,0.6)]"
-          loading="lazy"
-        />
-      ))}
-      <div className="absolute inset-0 bg-ok-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-    </div>
-  )
-}
-
 function SiteCard({ project }) {
   return (
     <div className="group rounded-2xl overflow-hidden bg-ok-gray border border-white/10 hover:border-ok-cyan/50 hover:shadow-[0_0_40px_rgba(0,140,255,0.15)] hover:-translate-y-2 transition-all duration-500">
@@ -155,11 +138,7 @@ function AppCard({ app, className = '' }) {
   return (
     <div className={`group rounded-2xl overflow-hidden bg-ok-gray border border-white/10 hover:border-ok-purple/60 hover:shadow-[0_0_40px_rgba(124,58,237,0.18)] hover:-translate-y-2 transition-all duration-500 ${className}`}>
       <div className="relative">
-        {app.mobileOnly ? (
-          <PhonePair name={app.name} mobiles={app.mobiles} />
-        ) : (
-          <DevicePair name={app.name} desktop={app.desktop} mobile={app.mobile} />
-        )}
+        <DevicePair name={app.name} desktop={app.desktop} mobile={app.mobile} />
         <span className="absolute top-4 right-4 px-3 py-1 text-xs font-semibold text-ok-dark bg-ok-cyan rounded-full shadow-lg z-10">
           Em desenvolvimento
         </span>
