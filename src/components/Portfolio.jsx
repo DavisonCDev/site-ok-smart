@@ -17,6 +17,12 @@ const projects = [
     description: 'Site de agência de viagens com apresentação de destinos, roteiros personalizados e canal direto para orçamentos.',
     tags: ['Agência de Viagens', 'Roteiros', 'Orçamentos'],
   },
+  {
+    name: 'FixLed',
+    url: 'https://www.fixlednl.com.br',
+    description: 'Site de loja de ferragens e iluminação em Nova Lima - MG com vitrine de produtos, galeria da loja e canal para orçamentos.',
+    tags: ['Loja de Ferragens', 'Catálogo', 'Varejo'],
+  },
 ]
 
 export default function Portfolio() {
@@ -31,7 +37,7 @@ export default function Portfolio() {
           Clique para visitar ou navegue pelas prévias ao vivo dos projetos entregues.
         </p>
 
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-2 gap-8">
           {projects.map((project) => (
             <div
               key={project.name}
