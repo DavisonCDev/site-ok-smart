@@ -1,11 +1,3 @@
-import lunardesDesktop from '../assets/sites/lunardes-desktop.jpg'
-import lunardesMobile from '../assets/sites/lunardes-mobile.jpg'
-import letsorganizaDesktop from '../assets/sites/letsorganiza-desktop.jpg'
-import letsorganizaMobile from '../assets/sites/letsorganiza-mobile.jpg'
-import machadoviagensDesktop from '../assets/sites/machadoviagens-desktop.jpg'
-import machadoviagensMobile from '../assets/sites/machadoviagens-mobile.jpg'
-import fixlednlDesktop from '../assets/sites/fixlednl-desktop.jpg'
-import fixlednlMobile from '../assets/sites/fixlednl-mobile.jpg'
 import financeControl from '../assets/apps/finance-control.jpg'
 import financeControl2 from '../assets/apps/finance-mobile2.jpg'
 import starControlDesktop from '../assets/apps/star-control.jpg'
@@ -21,8 +13,6 @@ const sites = [
   {
     name: 'Lunardes',
     url: 'https://www.lunardes.com.br',
-    desktop: lunardesDesktop,
-    mobile: lunardesMobile,
     description: 'Site oficial da banda Lunardes com discografia, agenda de shows, conteúdos exclusivos e loja de e-commerce para venda de merchandising.',
     tags: ['Site de Banda', 'E-commerce', 'Merchandising'],
     stack: ['React', 'Vite', 'React Router', 'Auth0', 'Firebase', 'Mercado Pago', 'Recharts', 'Lucide'],
@@ -30,8 +20,6 @@ const sites = [
   {
     name: 'Lets Organiza',
     url: 'https://www.letsorganiza.com.br',
-    desktop: letsorganizaDesktop,
-    mobile: letsorganizaMobile,
     description: 'Site de Personal Organizer com mostruário de trabalhos realizados, apresentação de serviços e canal para orçamentos e agendamentos.',
     tags: ['Personal Organizer', 'Mostruário', 'Serviços'],
     stack: ['React', 'Vite', 'Framer Motion', 'Lenis', 'React Icons'],
@@ -39,8 +27,6 @@ const sites = [
   {
     name: 'Machado Viagens',
     url: 'https://www.machadoviagens.com.br',
-    desktop: machadoviagensDesktop,
-    mobile: machadoviagensMobile,
     description: 'Site de agência de viagens com apresentação de destinos, roteiros personalizados e canal direto para orçamentos.',
     tags: ['Agência de Viagens', 'Roteiros', 'Orçamentos'],
     stack: ['React', 'Vite', 'Lucide'],
@@ -48,8 +34,6 @@ const sites = [
   {
     name: 'FixLed',
     url: 'https://www.fixlednl.com.br',
-    desktop: fixlednlDesktop,
-    mobile: fixlednlMobile,
     description: 'Site de loja de ferragens e iluminação em Nova Lima - MG com vitrine de produtos, galeria da loja e canal para orçamentos.',
     tags: ['Loja de Ferragens', 'Catálogo', 'Varejo'],
     stack: ['React', 'Vite', 'Framer Motion', 'Swiper', 'Lucide'],
@@ -152,9 +136,15 @@ function SiteCard({ project }) {
         </div>
       </div>
 
-      <a href={project.url} target="_blank" rel="noopener noreferrer" className="block">
-        <DevicePair name={project.name} desktop={project.desktop} mobile={project.mobile} />
-      </a>
+      <div className="relative h-[400px] bg-white overflow-hidden">
+        <iframe
+          src={project.url}
+          title={project.name}
+          className="w-full h-full border-0"
+          loading="lazy"
+        />
+        <div className="absolute inset-0 bg-ok-cyan/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      </div>
 
       <CardBody project={project} />
     </div>
